@@ -103,8 +103,13 @@ public class BetterBatsFabric implements ModInitializer {
                         .register();
 
         // Ensure Debug Mode resets to false on world/server startup (Default-OFF & Session-Transient Lifecycle Law)
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            server.overworld().getGameRules().getRule(BAT_DEBUG_MODE).set(false, server);
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            if (server.overworld() != null) {
+                GameRules.BooleanValue rule = server.overworld().getGameRules().getRule(BAT_DEBUG_MODE);
+                if (rule != null) {
+                    rule.set(false, server);
+                }
+            }
         });
 
         // Register Animal Genetics for Bats (Scale/Wingspan, Flight Speed, Pest Attack Damage)
