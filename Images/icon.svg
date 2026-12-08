@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
-  <!-- VO: Better Bats | Dasik Studio Vector Icon -->
+  <!-- VO: Better Bats | Dasik Studio Keyword Icon -->
   <rect width="128" height="128" fill="#2A2C2E"/>
+  <rect x="7" y="7" width="114" height="114" rx="12" fill="none" stroke="#35383C" stroke-width="3"/>
   
-  <!-- Echolocation sonar arcs -->
-  <path d="M46 29 C56 21 72 21 82 29" fill="none" stroke="#A7AFB9" stroke-width="4" stroke-linecap="square"/>
-  <path d="M36 20 C52 9 76 9 92 20" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
-  <!-- Bold geometric bat silhouette -->
-  <path d="M64 46 L56 36 L52 47 C38 41 22 46 14 58 C24 61 30 67 32 76 C40 70 47 70 53 76 L58 88 L64 82 L70 88 L75 76 C81 70 88 70 96 76 C98 67 104 61 114 58 C106 46 90 41 76 47 L72 36 Z" fill="#FFFFFF"/>
-  <!-- Crisp negative-space eyes -->
-  <rect x="57" y="54" width="4" height="4" fill="#2A2C2E"/>
-  <rect x="67" y="54" width="4" height="4" fill="#2A2C2E"/>
-
+  <!-- Collection prefix pill -->
+  <rect x="34" y="18" width="60" height="22" rx="4" fill="#E6E9EE"/>
+  <text x="64" y="34" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2A2C2E">VO:</text>
+  <text x="64" y="87" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.8" fill="#FFFFFF">BATS</text>
+  <rect x="26" y="108" width="76" height="3.5" rx="1.5" fill="#A7AFB9" opacity="0.6"/>
 </svg>
