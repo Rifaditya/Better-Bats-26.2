@@ -1,14 +1,14 @@
 <p align="center">
   <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&amp;logo=fabric" alt="Requires Fabric API"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-library"><img src="https://img.shields.io/badge/Requires-Dasik_Library-8A2BE2?style=for-the-badge" alt="Requires Dasik Library"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-8A2BE2?style=for-the-badge" alt="Requires Dasik Library"></a>
   <img src="https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&amp;logo=java" alt="Java">
-  <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge&amp;logo=license" alt="License GPLv3">
+  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
   <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.x-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.x">
 </p>
 <h2>Better Bats</h2>
 <blockquote><p><strong>"From useless cave annoyance to essential ecological companions."</strong></p></blockquote>
-<blockquote><p><strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (e.g. MC 1.20.1, MC 1.21.1, MC 1.21.11, MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation.<br><br><strong>Dependency Requirement:</strong> This mod requires both <strong><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api" target="_blank" rel="noopener">Fabric API</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/dasik-library" target="_blank" rel="noopener">Dasik Library</a></strong> across all supported versions.</p></blockquote>
+<blockquote><p><strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (e.g. MC 1.20.1, MC 1.21.1, MC 1.21.11, MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation. <br><br> <strong>Dependency Requirement:</strong> This mod requires both <strong><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api">Fabric API</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary">Dasik Library</a></strong> across all supported versions.</p></blockquote>
 <p>In vanilla Minecraft, bats are purely cosmetic, erratic ambient entities that offer no mechanical purpose or interactive value. They fly aimlessly into lava pits, spawn in pitch darkness, drop zero items or XP, and chirp in repetitive loops before despawning into thin air.</p>
 <p><strong>Better Bats</strong> transforms bats into living, intelligent, and symbiotic cave fauna. Using a true 3D Boids murmuration algorithm, bats organize into fluid, leaderless aerial flocks. They roost upside down on dripstone, chains, and lanterns, drop natural guano fertilizer onto crops below, hunt annoying insect pests (silverfish, endermites) with lethal dive-bomb attacks, navigate pitch-dark caverns using sonic echolocation pulses, swarm toward lanterns at night like moths, and panic dynamically from loud explosions or stalking feline predators.</p>
 <p>Part of the <strong>Vanilla Outsider Collection</strong> — mods that refine vanilla mechanics with modern engineering standards.</p>
@@ -37,13 +37,13 @@
 <h3>Cavern Echolocation &amp; Navigation</h3>
 <p>Deep underground where light levels drop to zero, bats utilize biological sonar:</p>
 <ul>
-  <li><strong>Acoustic Pulses</strong>: When flying in pitch darkness (Sky Light 0, Block Light &lt; 4), bats emit periodic high-pitched echolocation clicks.</li>
+  <li><strong>Acoustic Pulses</strong>: When flying in pitch darkness (Sky Light 0, Block Light < 4), bats emit periodic high-pitched echolocation clicks.</li>
   <li><strong>Sonic Ring Particles</strong>: Each click emits subtle Sculk Soul particles, giving explorers a visible hint of cavern ceilings and bat roosts far above.</li>
 </ul>
 <h3>Phototaxis: Attraction to Light</h3>
 <p>During nighttime, bats exhibit natural attraction to bright artificial illumination:</p>
 <ul>
-  <li><strong>Lantern Circling</strong>: Bats break away from swarms to investigate light sources with brightness &gt; 8 (torches, lanterns, campfires).</li>
+  <li><strong>Lantern Circling</strong>: Bats break away from swarms to investigate light sources with brightness > 8 (torches, lanterns, campfires).</li>
   <li><strong>Smooth Banking Flight</strong>: Approaches lanterns with a smooth curved banking maneuver and circles with a gentle vertical sine-wave bobbing motion.</li>
   <li><strong>Cooldown Dissipation</strong>: After 10-30 seconds of feeding on ambient insects around the light, bats disperse and resume normal flocking.</li>
 </ul>
@@ -160,12 +160,12 @@
       <td>Summarizes active swarm sizes, guano timers, and pest control states.</td>
     </tr>
     <tr>
-      <td><code>/betterbats get &lt;rule&gt;</code></td>
+      <td><code>/betterbats get <rule></code></td>
       <td>All Players</td>
       <td>Queries the current value of a specific Better Bats rule.</td>
     </tr>
     <tr>
-      <td><code>/betterbats set &lt;rule&gt; &lt;val&gt;</code></td>
+      <td><code>/betterbats set <rule> <val></code></td>
       <td>Gamemasters (Level 2)</td>
       <td>Modifies a GameRule live in-game and synchronizes to config.</td>
     </tr>
@@ -180,7 +180,8 @@
       <td>Reloads JSON config from disk and synchronizes active world state.</td>
     </tr>
     <tr>
-      <td><code>/betterbats debug on|off</code></td>
+      <td>`/betterbats debug on</td>
+      <td>off`</td>
       <td>Gamemasters (Level 2)</td>
       <td>Toggles real-time diagnostic logging.</td>
     </tr>
@@ -308,11 +309,11 @@
 <h2>Recommended Sister Mods</h2>
 <p>If you enjoy <strong>Better Bats</strong>, these companion mods from the <strong>Vanilla Outsider Collection</strong> plug in seamlessly:</p>
 <ul>
-  <li><a href="https://www.curseforge.com/minecraft/mc-mods/vanilla-outsider-agrarian-reform" target="_blank" rel="noopener"><strong>Agrarian Reform</strong></a>: Offline crop growth simulation, smart trample protection, and deep irrigation that reward bat guano fertilization.</li>
-  <li><a href="https://www.curseforge.com/minecraft/mc-mods/vanilla-outsider-true-sleep" target="_blank" rel="noopener"><strong>True Sleep</strong></a>: Real-time night acceleration where bat swarms awaken and hunt while you rest.</li>
-  <li><a href="https://www.curseforge.com/minecraft/mc-mods/better-dogs" target="_blank" rel="noopener"><strong>Better Dogs</strong></a>: Deep canine companion behaviors, guard post patrol modes, genetic traits, and vehicle riding.</li>
+  <li><a href="https://modrinth.com/mod/vanilla-outsider-agrarian-reform"><strong>Agrarian Reform</strong></a>: Offline crop growth simulation, smart trample protection, and deep irrigation that reward bat guano fertilization.</li>
+  <li><a href="https://modrinth.com/mod/vanilla-outsider-true-sleep"><strong>True Sleep</strong></a>: Real-time night acceleration where bat swarms awaken and hunt while you rest.</li>
+  <li><a href="https://modrinth.com/mod/better-dogs"><strong>Better Dogs</strong></a>: Deep canine companion behaviors, guard post patrol modes, genetic traits, and vehicle riding.</li>
 </ul>
-<blockquote><p><em>Explore the full <a href="https://www.curseforge.com/members/rifaditya/projects" target="_blank" rel="noopener"><strong>Vanilla Outsider Collection</strong></a> for more vanilla enhancements.</em></p></blockquote>
+<blockquote><p><em>Explore the full <a href="https://modrinth.com/collection/vanilla-outsider"><strong>Vanilla Outsider Collection</strong></a> for more vanilla enhancements.</em></p></blockquote>
 <hr>
 <h3>Community &amp; Support</h3>
 <p>Looking for help, want to test early beta builds, or discuss upcoming features? Join the official Discord community:</p>
@@ -327,7 +328,7 @@
 <p align="center">
   <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi"></a>
   <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
-  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge&amp;logo=saweria" alt="Saweria"></a>
+  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
 </p>
 <blockquote><p><strong>Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal/Ko-fi!</p></blockquote>
 <hr>
@@ -346,7 +347,7 @@
     </tr>
     <tr>
       <td><strong>Community</strong></td>
-      <td><a href="https://discord.gg/EV99bgAFqb" target="_blank" rel="noopener">Official Discord</a></td>
+      <td><a href="https://discord.gg/EV99bgAFqb">Official Discord</a></td>
     </tr>
     <tr>
       <td><strong>Collection</strong></td>
@@ -354,25 +355,28 @@
     </tr>
     <tr>
       <td><strong>License</strong></td>
-      <td><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License v3.0 (GPLv3)</a></td>
+      <td><a href="https://rifaditya.github.io/DSRL/">Dasik Source-on-Request License (DSRL v1.0)</a></td>
     </tr>
     <tr>
       <td><strong>Source Code</strong></td>
-      <td><a href="https://github.com/Rifaditya/Better-Bats-26.2" target="_blank" rel="noopener">GitHub - Rifaditya/Better-Bats-26.2</a></td>
+      <td>Available on direct request via <a href="https://discord.gg/EV99bgAFqb">Discord</a> or email (<code>dasikigaijinn.dev@gmail.com</code>)</td>
     </tr>
     <tr>
       <td><strong>Issue Tracker</strong></td>
-      <td><a href="https://github.com/Rifaditya/Better-Bats-26.2/issues" target="_blank" rel="noopener">GitHub Issues</a></td>
+      <td><a href="https://discord.gg/EV99bgAFqb">Discord Support</a></td>
     </tr>
     <tr>
       <td><strong>Documentation / Wiki</strong></td>
-      <td><a href="https://dasik-mc-studio.pages.dev/vo-better-bats/" target="_blank" rel="noopener">Documentation Portal</a></td>
+      <td><a href="https://dasik-mc-studio.pages.dev/vo-better-bats/">Documentation Portal</a></td>
     </tr>
   </tbody>
 </table>
-<blockquote><p><strong>Modpack Permissions &amp; Distribution:</strong><br> You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited. <br><br> <strong>License &amp; Fork Guidelines:</strong><br> This project is open-source under the <strong>GNU GPLv3</strong>. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under GPLv3 with proper attribution.<br> <strong>However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.</strong></p></blockquote>
+<blockquote><p><strong>Modpack Permissions &amp; Distribution:</strong><br> You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited. <br><br> <strong>License &amp; Fork Guidelines:</strong><br> This project is open-source under <a href="https://rifaditya.github.io/DSRL/"><strong>DSRL v1.0</strong></a>. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under <strong>DSRL v1.0</strong> with proper attribution.<br> <strong>However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.</strong></p></blockquote>
 <hr>
 <div align="center">
-<strong>Made with ❤️ for the Minecraft community</strong><br>
-<em>Part of the Vanilla Outsider Collection</em>
+
+<strong>Made with ❤️ for the Minecraft community</strong>
+
+*Part of the Vanilla Outsider Collection*
+
 </div>
