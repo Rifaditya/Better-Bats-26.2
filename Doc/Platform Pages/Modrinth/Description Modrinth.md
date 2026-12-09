@@ -1,191 +1,228 @@
-<div align="center">
-
-![Better Bats Banner](Doc/Assets/banner.png)
-
-</div>
 <p align="center">
-    <a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric" alt="Requires Fabric API"></a>
-    <img src="https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=java" alt="Java">
-    <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License">
-    <img src="https://img.shields.io/badge/Minecraft-26.1+-brightgreen?style=for-the-badge" alt="Minecraft 26.1+">
+  <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord"></a>
+  <a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric" alt="Requires Fabric API"></a>
+  <a href="https://modrinth.com/mod/dasik-library"><img src="https://img.shields.io/badge/Requires-Dasik_Library-8A2BE2?style=for-the-badge" alt="Requires Dasik Library"></a>
+  <img src="https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=java" alt="Java">
+  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.x-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.x">
 </p>
 
-# ?? Better Bats: The "Acoustic & Sleep" Update (v1.1.16)
+# Better Bats
 
-**Active Version Policy:** I build **1 JAR for 1 Version**. I only update and maintain the latest active Minecraft version (e.g. when 26.3 is released, 26.2 is retired). No backports or legacy version maintenance. Please do not ask.
-
-**The Vanilla Problem:** In vanilla Minecraft, bats are purely cosmetic, chaotic, ambient entities that offer no interactive value to the player's world. They fly aimlessly, spawn in complete darkness, and drop absolutely nothing, rendering them essentially useless.
-
-**Better Bats** changes this foundation. It integrates bats into the ecosystem as active, social, and symbiotic neighbors. They group into coordinated swarms, seek shelter from the sun, fertilize crops, hunt insect pests, circle lanterns, and panic dynamically when loud events disrupt their sleep.
-
----
-
-## ?? Showcase Video
-
-<!-- For Modrinth (HTML Iframe) -->
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-*Click the player above to watch the mod showcase in action!*
-
----
-
-## ? Features
-
-### ??? Hive Mind (Social Swarms / Murmuration)
-
-Bats no longer fly in erratic, individual patterns. They organize into coordinated, leaderless swarms (murmurations) using a dynamic Boids flocking strategy. Each bat behaves independently, adjusting its flight to stick close to, align with, and avoid colliding with its immediate neighbors. During dusk and dawn, the swarm funnels tightly together, creating breathtaking cinematic streams as they exit and return to their caves!
+> **"From useless cave annoyance to essential ecological companions."**
 
 > [!NOTE]
-> **Boids Steering**: Swarm flight is powered by a dynamic Boids murmuration algorithm.  
-> Flocking Range: **12 blocks**  Cohesion, alignment, and separation steer bats naturally without any designated leader.
+> **1 Jar 1 Version Policy:** I build **1 dedicated JAR for each Minecraft version** (e.g. MC 1.20.1, MC 1.21.1, MC 1.21.11, MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation.
+> <br><br>
+> **Dependency Requirement:** This mod requires both **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Dasik Library](https://modrinth.com/mod/dasik-library)** across all supported versions.
 
-### ?? Guano Fertility (Natural Growth)
+In vanilla Minecraft, bats are purely cosmetic, erratic ambient entities that offer no mechanical purpose or interactive value. They fly aimlessly into lava pits, spawn in pitch darkness, drop zero items or XP, and chirp in repetitive loops before despawning into thin air.
 
-While roosting upside down in the dark, bats slowly accumulate guano. Every 10 minutes, they drop guano to fertilize soil and crops far below.
+**Better Bats** transforms bats into living, intelligent, and symbiotic cave fauna. Using a true 3D Boids murmuration algorithm, bats organize into fluid, leaderless aerial flocks. They roost upside down on dripstone, chains, and lanterns, drop natural guano fertilizer onto crops below, hunt annoying insect pests (silverfish, endermites) with lethal dive-bomb attacks, navigate pitch-dark caverns using sonic echolocation pulses, swarm toward lanterns at night like moths, and panic dynamically from loud explosions or stalking feline predators.
 
-> [!TIP]
-> **Farmland Enrichment**: If a bat roosts above crops, it scans up to **20 blocks down** to apply a bone meal growth tick.
-
-### ?? Phototaxis (Lantern Hunting)
-
-During the night, bats are dynamically attracted to bright artificial light sources. They break from their swarms to circle lanterns and torches using smooth curved approaches and vertical bobbing, simulating the hunting of insects attracted to the glow. Rather than getting stuck forever, they exhibit a natural "Moth Effect"circling for a brief period before getting bored and hopping to a new light source!
-
-> [!NOTE]
-> **Insect Feeding**: Bats will dynamically track light sources with a brightness level **>8** within a 10-block radius, emitting `crit` particles to represent feeding before flying off to find their next meal.
-
-### ??? Pest Control (Symbiotic Defense)
-
-Bats are natural allies in pest management. They will aggressively dive-bomb and one-shot crawling pests that enter their vicinity.
-
-> [!TIP]
-> **Predatory Prey**: Bats target **Silverfish** and **Endermites** in a **10-block radius** and instantly defeat them.
-
-### ?? Acoustic Panic
-
-Caves are quiet for a reason. Loud noises (sprinting players, block mining, explosions) nearby will wake sleeping bat swarms instantly, sending them into a frantic, high-speed scatter and resetting their guano timers.
-
-> [!WARNING]
-> **Sleep Interruption**: Noise events within **16 blocks** trigger immediate panic flight and clear the bat's flocking state.
-
-### ?? Multiplayer
-
-Better Bats is fully compatible with multiplayer environments. The flocking and guano algorithms run entirely server-side, ensuring vanilla clients can connect without issues.
+Part of the **Vanilla Outsider Collection** — mods that refine vanilla mechanics with modern engineering standards.
 
 ---
 
-## ?? Behavior Scenarios
+## Key Mechanics & Features
 
-Here is how bats naturally react in various environmental and player-driven scenarios:
+### Murmuration: Boids Aerial Flocking
+Bats no longer fly in erratic, chaotic solo paths:
+- **Leaderless Swarms**: Organized via a true 3D Boids flocking algorithm (Cohesion, Alignment, and Separation). Each bat adjusts its flight dynamically based on nearby flock mates.
+- **Configurable Swarm Caps**: Swarm recruitment caps out cleanly at `bat_swarm_size` (default: 5 members), preventing overcrowded clusters while maintaining organic murmurations.
+- **Twilight Funneling**: At dusk (12,000-14,000 ticks) and dawn (22,000-24,000 ticks), cohesion and alignment scale up by 2.5x while separation tightens, causing swarms to funnel together dramatically as they exit or enter cavern mouths.
 
-*   **Daytime in Caves**: Bats steer towards dark areas (lowest sky light) to find deep cave pockets. If they find a suitable ceiling, they will roost and start producing guano.
-*   **Daylight Avoidance**: If bats get near a cave exit during the day, the sky light steering force will guide them back into the dark interior.
-*   **Nighttime Exploration**: At night, their preference reverses, steering them towards the highest sky light. Roosting bats will wake up and fly out of cave mouths to swarm under the open night sky.
-*   **Murmuration Merging**: When solitary bats fly near each other, they seamlessly merge into a cohesive murmuring flock due to cohesion and alignment forces.
-*   **Water & Ground Avoidance**: Bats constantly scan below and apply an upward steering force to avoid falling, crashing, or drowning in water.
-*   **Acoustic Panic**: Loud noises (mining, player sprinting, explosions) wake resting bats, forcing them to scatter in panic before eventually regrouping.
-*   **Predation (Silverfish/Endermites)**: Bats will swoop down from their flock to eliminate nearby Silverfish and Endermites, then rejoin the murmuration.
-*   **Artificial Light Attraction**: At night, bats are drawn to lanterns and torches (brightness > 12) to hunt bugs, circling the light source before returning to the flock.
+### Guano Fertility & Renewable Bone Meal
+Bats actively enrich subterranean farms and surface crops:
+- **Roosting Guano Accumulation**: Resting bats quietly accumulate guano while roosting upside down. Once the threshold is met (`bat_guano_threshold`, default 12,000 ticks / ~10 minutes), the bat discharges a guano fertilization cycle.
+- **Deep Crop Enrichment**: The bat scans up to **20 blocks straight down**. If farmland with crops is detected, it triggers a bone meal growth spurt accompanied by green Happy Villager particles and falling mycelium cues.
+- **Physical Guano Harvest**: Toggle `better-bats:bat_drop_guano_item true` so roosting bats drop physical **Bone Meal item entities** whenever resting over non-farmland blocks or when crops below are already fully matured.
+
+### Pest Control: Silverfish & Endermite Defense
+Bats become valuable allies against underground infestations:
+- **Aggressive Dive-Bombing**: When bats detect **Silverfish** or **Endermites** within a **10-block radius**, they break flock formation and perform high-speed dive-bomb attacks.
+- **Lethal Strikes**: Bats deal scalable attack damage (1.0 to 4.0 damage) inherited through genetic traits, quickly exterminating creeping stone pests before they swarm the player.
+
+### Cavern Echolocation & Navigation
+Deep underground where light levels drop to zero, bats utilize biological sonar:
+- **Acoustic Pulses**: When flying in pitch darkness (Sky Light 0, Block Light < 4), bats emit periodic high-pitched echolocation clicks.
+- **Sonic Ring Particles**: Each click emits subtle Sculk Soul particles, giving explorers a visible hint of cavern ceilings and bat roosts far above.
+
+### Phototaxis: Attraction to Light
+During nighttime, bats exhibit natural attraction to bright artificial illumination:
+- **Lantern Circling**: Bats break away from swarms to investigate light sources with brightness > 8 (torches, lanterns, campfires).
+- **Smooth Banking Flight**: Approaches lanterns with a smooth curved banking maneuver and circles with a gentle vertical sine-wave bobbing motion.
+- **Cooldown Dissipation**: After 10-30 seconds of feeding on ambient insects around the light, bats disperse and resume normal flocking.
+
+### Acoustic Panic & Predator Avoidance
+Living creatures with sensitive hearing and natural survival instincts:
+- **Acoustic Disruption**: Loud disturbances (sprinting players, mining blocks, explosions) within **16 blocks** instantly wake roosting bats, triggering frantic high-speed scatter flight and resetting guano timers.
+- **Feline & Phantom Avoidance**: Bats continuously scan for natural predators (**Cats**, **Ocelots**, **Phantoms**) within a 10-block radius. Resting bats wake immediately, and flying bats receive powerful directional flee vectors pushing them away from danger.
+
+### Universal Roosting Anchors
+Bats can now hang upside down from authentic environmental perches:
+- **Pointed Dripstone**: Stalactites hanging from cavern ceilings.
+- **Iron Chains & Hanging Lanterns**: Industrial and dungeon fixtures.
+- **Fences, Stone Walls & Tree Foliage**: Surface forest and village roosts.
+- **Slabs & Stairs**: Any solid underside surface.
+
+### Animal Genetics Integration
+Powered by the DasikLibrary Animal Genetics API:
+- **Wingspan / Scale**: Natural physical variation from **0.75x to 1.30x** scale.
+- **Movement Speed**: Flight velocities vary from **-4% to +8%** based on genetic roll.
+- **Attack Power**: Dive-bomb pest damage scales organically from **1.0 to 4.0**.
+
+### Compatibility & Architecture
+- **Server-Side Compatible**: Runs entirely on the server. Vanilla clients can join modded servers without downloading anything locally.
+- **ModMenu + YACL Screen**: Optional client configuration screen in singleplayer to customize swarm sizes and guano rates visually.
+- **Zero Save Bloat**: State accessors operate cleanly in memory with resilient world save upgrades.
 
 ---
 
-## ?? Config
+## Quick Reference & Mechanics Matrix
 
+| Gameplay Aspect | Vanilla Minecraft | Better Bats |
+| :--- | :--- | :--- |
+| **Flight Pattern** | Erratic, chaotic solo drift | **Organized Boids Murmuration** (Cohesion + Alignment) |
+| **Swarm Mechanics** | None (Solo entities only) | **5-member flocks** with twilight dawn/dusk funneling |
+| **Resting / Roosting** | Solid ceiling blocks only | **Dripstone, chains, lanterns, leaves, walls, slabs** |
+| **Farmland Interaction** | None | **Guano fertilization** scans 20 blocks down onto crops |
+| **Physical Bone Meal Drops** | None | **Configurable item drops** (`bat_drop_guano_item`) |
+| **Pest Control** | Passive / ignores mobs | **Dive-bombs Silverfish & Endermites** (1-4 damage) |
+| **Cavern Navigation** | Silent random drift | **Echolocation clicks & Sculk Soul particles** |
+| **Reaction to Lanterns** | Ignores light | **Phototaxis moth effect** (circles lights at night) |
+| **Disturbance & Noise** | Only wakes on direct bump | **16-block acoustic panic** from mining, sprints, blasts |
+| **Predator Reaction** | Ignores cats and ocelots | **10-block directional flee response** from felines |
+
+---
+
+## In-Game Commands
+
+Better Bats features a dedicated Brigadier command suite accessible via `/betterbats` or the alias `/bb`:
+
+| Command Syntax | Permission Level | Description |
+| :--- | :---: | :--- |
+| `/betterbats help` *(or `/bb help`)* | All Players | Displays interactive command syntax and subcommands. |
+| `/betterbats status` *(or `/bb status`)* | All Players | Summarizes active swarm sizes, guano timers, and pest control states. |
+| `/betterbats get <rule>` | All Players | Queries the current value of a specific Better Bats rule. |
+| `/betterbats set <rule> <val>` | Gamemasters (Level 2) | Modifies a GameRule live in-game and synchronizes to config. |
+| `/betterbats reset` | Gamemasters (Level 2) | Resets all Better Bats GameRules to factory defaults. |
+| `/betterbats reload` | Gamemasters (Level 2) | Reloads JSON config from disk and synchronizes active world state. |
+| `/betterbats debug on|off` | Gamemasters (Level 2) | Toggles real-time diagnostic logging. |
+| `/betterbats debug inspect` | Gamemasters (Level 2) | Inspects genetic traits, scale, and guano ticks of the nearest bat. |
+| `/betterbats debug spawn_swarm [count]` | Gamemasters (Level 2) | Spawns a coordinated test flock of bats (default: 5, up to 30). |
+
+---
+
+## Configuration & GameRules
 
 > [!IMPORTANT]
-> **Config vs. In-Game GameRules:**
-> The global configuration file only defines **default values for new worlds** at creation time.
-> If you have **already created/opened a world**, changing the config file will have no effect. You must change the settings in-game using the **Edit Game Rules** UI screen or the /gamerule command.
-The mod works out of the box with zero setup.
+> **Config vs. In-Game GameRules:** The global configuration file (`config/better-bats.json`) only defines default values for newly created worlds. In existing worlds, change settings in-game via the **Edit Game Rules** UI screen, the `/betterbats set` command, or the `/gamerule` command.
 
-* **Global Template**: `config/better-bats.json` (Sets defaults for new worlds)
-* **In-Game**: Use `/gamerule [rule_name]` for core settings:
-  * `bat_swarm_size`: Max bats allowed in a single flock. (Default: 5)
-  * `bat_guano_threshold`: Ticks required for a roosting bat to drop guano. (Default: 12000)
-  * `bat_pest_control`: Enables/disables hunting of silverfish and endermites. (Default: true)
-  * `bat_alignment`: Strength of matching velocity direction with the swarm (0-100). (Default: 5)
-  * `bat_cohesion`: Strength of pull towards the swarm's center of mass (0-100). (Default: 5)
-  * `bat_separation`: Strength of collision avoidance from neighboring bats (0-100). (Default: 10)
-  * `bat_spawn_weight`: Spawn weight of bats relative to vanilla (0-100). (Default: 10)
-
-> [!IMPORTANT]
-> **Recommended Mod**: Since this mod generates 6+ GameRules, it is highly recommended to use **[Collapsible Game Rules](https://modrinth.com/mod/collapsible-gamerules)** for a cleaner UI.
+| GameRule Name | Type | Default | Valid Range | Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `better-bats:bat_swarm_size` | `Integer` | `5` | `0` to `50` | Maximum size of bat flocks. Set to 0 to disable flocking entirely. |
+| `better-bats:bat_guano_threshold` | `Integer` | `12000` | `100` to `72000` | Ticks required for a resting bat to produce guano (~10 minutes). Lower is faster. |
+| `better-bats:bat_pest_control` | `Boolean` | `true` | `true / false` | Toggles dive-bomb hunting of silverfish and endermites. |
+| `better-bats:bat_alignment` | `Integer` | `5` | `0` to `100` | How strongly bats align their flight direction with the swarm. |
+| `better-bats:bat_cohesion` | `Integer` | `5` | `0` to `100` | How strongly bats are pulled towards the center of the swarm. |
+| `better-bats:bat_separation` | `Integer` | `10` | `0` to `100` | How strongly bats avoid colliding with neighboring flock mates. |
+| `better-bats:bat_spawn_weight` | `Integer` | `30` | `0` to `100` | Spawn weight of bats in dark caverns and surface at night (Vanilla is 10). |
+| `better-bats:bat_drop_guano_item` | `Boolean` | `false` | `true / false` | When true, roosting bats drop physical Bone Meal item entities. |
+| `better-bats:debug_mode` | `Boolean` | `false` | `true / false` | Enables detailed diagnostic logging for bat AI. Resets to false on restart. |
 
 ---
 
-## ?? Suggested Mods
+## Operational Playbook & Farming Guide
 
-For the best experience, we recommend installing:
-* **[Collapsible Game Rules](https://modrinth.com/mod/collapsible-gamerules)**: Prevents the GameRules menu from becoming cluttered.
+### 1. Designing Natural Bat Roosts in Crop Greenhouses
+- Build a subterranean greenhouse with high ceilings (8 to 15 blocks tall).
+- Hang **Pointed Dripstone**, **Iron Chains**, or **Lanterns** from the ceiling above your farmland rows.
+- Bats wandering into the greenhouse will naturally choose these perches to sleep. While resting, they fertilize crops up to 20 blocks below every ~10 minutes.
 
----
+### 2. Building an Automated Renewable Bone Meal Tower
+1. Enable physical guano item drops via `/bb set bat_drop_guano_item true`.
+2. Construct an enclosed dark chamber with chains hanging from the ceiling.
+3. Place a floor of hoppers directly beneath the roosting points (within 20 blocks down).
+4. When bats rest over the hoppers, their guano drops as physical Bone Meal items, funneled directly into storage chests without killing any mobs!
 
-## ?? Installation & Environment
+### 3. Silverfish & Stronghold Infestation Defense
+- When raiding Mountain biomes or exploring underground Strongholds, bats act as an early-warning defense system.
+- If stone monster eggs break, nearby bats will immediately dive-bomb the silverfish, absorbing aggro and taking them out before they multiply.
 
-### ??? Environment Support
-* [ ] **Client-side only**: All functionality is done client-side and is compatible with vanilla servers.
-* [x] **Server-side only**: All functionality is done server-side and is compatible with vanilla clients.
-  * [x] Works in singleplayer too
-  * [ ] Dedicated server only
-* [ ] **Client and server**: Has some functionality on both the client and server.
+### 4. Directing Bat Flocks Away with Felines
+- If bat swarms congregate in an area where you want quiet, place a tamed **Cat** or **Ocelot** in the room.
+- Bats will detect the feline predator within 10 blocks, break their roosts, and steer away toward darker, predator-free corridors.
 
-### ?? Install Instructions
-1. Install **[Fabric API](https://modrinth.com/mod/fabric-api)**.
-2. Install **[DasikLibrary](https://modrinth.com/mod/dasik-library)**.
-3. Download `better-bats-1.1.1+build.4.jar` and place it in your `mods` folder.
-
----
-
-## ?? Compatibility
-
-| Feature | Fabric (26.1+) |
-| :--- | :---: |
-| Singleplayer | ? |
-| Multiplayer (LAN/Server) | ? |
-| **VO: Better Dogs** | ? |
-| Empty Dimensions | ? |
+### 5. Nighttime Porch Lighting & Phototaxis
+- Place hanging lanterns along pathways or exterior porches. At night, surface bats will fly in curved arcs toward the lantern, circling gracefully for 10-30 seconds before peeling away back into the night sky.
 
 ---
 
-## ? Support
+## Recommended Sister Mods
 
-If you enjoy **Better Bats** and the **Vanilla Outsider** philosophy, consider fueling the next update with a coffee!
+If you enjoy **Better Bats**, these companion mods from the **Vanilla Outsider Collection** plug in seamlessly:
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/dasikigaijin/tip)
-[![SocioBuzz](https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge)](https://sociabuzz.com/dasikigaijin/tribe)
-[![Saweria](https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge)](https://saweria.co/DasikIgaijinn)
+- [**Agrarian Reform**](https://modrinth.com/mod/vanilla-outsider-agrarian-reform): Offline crop growth simulation, smart trample protection, and deep irrigation that reward bat guano fertilization.
+- [**True Sleep**](https://modrinth.com/mod/vanilla-outsider-true-sleep): Real-time night acceleration where bat swarms awaken and hunt while you rest.
+- [**Better Dogs**](https://modrinth.com/mod/better-dogs): Deep canine companion behaviors, guard post patrol modes, genetic traits, and vehicle riding.
+
+> *Explore the full [**Vanilla Outsider Collection**](https://modrinth.com/collection/vanilla-outsider) for more vanilla enhancements.*
+
+---
+
+### Community & Support
+
+Looking for help, want to test early beta builds, or discuss upcoming features? Join the official Discord community:
+
+<p align="center">
+  <a href="https://discord.gg/EV99bgAFqb">
+    <img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Official Discord">
+  </a>
+</p>
+
+---
+
+## Support
+
+If you enjoy **Better Bats** and the **Vanilla Outsider Collection**, consider fueling future updates!
+
+<p align="center">
+  <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+  <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
+  <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
+</p>
 
 > [!NOTE]
 > **Indonesian Users:** SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal/Ko-fi!
 
 ---
 
-## ?? Credits
+## Credits & Modpack Permissions
 
-| Role | Author |
+| Property | Information |
 | :--- | :--- |
-| **Creator** | Dasik (Rifaditya) |
+| **Creator / Author** | **Dasik** (Rifaditya) |
+| **Community** | [Official Discord](https://discord.gg/EV99bgAFqb) |
 | **Collection** | Vanilla Outsider |
-| **License** | GNU GPLv3 |
-
----
+| **License** | [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/) |
+| **Source Code** | Available on direct request via [Discord](https://discord.gg/EV99bgAFqb) or email (`dasikigaijinn.dev@gmail.com`) |
+| **Issue Tracker** | [Discord Support](https://discord.gg/EV99bgAFqb) |
+| **Documentation / Wiki** | [Documentation Portal](https://dasik-mc-studio.pages.dev/vo-better-bats/) |
 
 > [!IMPORTANT]
-> This mod is part of the **Vanilla Outsider** collection. You are free to use it in modpacks, videos, and servers.
->
-> > [!IMPORTANT]
-> > [!IMPORTANT]
-> **📦 Modpack Permissions & Distribution:**<br>
+> **Modpack Permissions & Distribution:**<br>
 > You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (**Modrinth** or **CurseForge**). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited.
 > <br><br>
-> **⚖️ License & Fork Guidelines (No Zero-Change Re-uploads):**<br>
-> This project is open-source under the **GNU GPLv3**. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under GPLv3 with proper attribution.<br>
+> **License & Fork Guidelines:**<br>
+> This project is open-source under [**DSRL v1.0**](https://rifaditya.github.io/DSRL/). You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under **DSRL v1.0** with proper attribution.<br>
 > **However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.**
 
 ---
 
 <div align="center">
 
-**Made with ?? for the Minecraft community**
+**Made with ❤️ for the Minecraft community**
 
 *Part of the Vanilla Outsider Collection*
 
