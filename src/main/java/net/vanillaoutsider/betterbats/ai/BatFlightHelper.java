@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterbats.ai;
 
 // Verified against: Level.java (1.21.1), Bat.java (1.21.1), Heightmap.java (1.21.1)

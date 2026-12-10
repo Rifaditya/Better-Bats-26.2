@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Bat.java (1.21.1)
 package net.vanillaoutsider.betterbats;
 

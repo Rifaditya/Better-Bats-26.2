@@ -24,7 +24,7 @@
     "sources": "https://github.com/Rifaditya/Better-Bats-26.2",
     "issues": "https://github.com/Rifaditya/Better-Bats-26.2/issues"
   },
-  "license": "GPL-3.0-or-later",
+  "license": "DSRL-1.0",
   "icon": "assets/better-bats/icon.png",
   "environment": "*",
   "entrypoints": {
