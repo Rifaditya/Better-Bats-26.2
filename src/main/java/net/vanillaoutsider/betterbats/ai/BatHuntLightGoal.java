@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Level.java (26.2+)
 package net.vanillaoutsider.betterbats.ai;
 
