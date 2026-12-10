@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterbats.test;
 
 import net.vanillaoutsider.betterbats.config.BetterBatsConfig;
@@ -50,7 +49,7 @@ public class BetterBatsConfigTest {
         assertTrue(content.contains("\"id\": \"better-bats\""), "Must declare correct mod id");
         assertTrue(content.contains("\"modrinth\""), "Must declare modrinth custom block");
         assertTrue(content.contains("\"projectId\": \"du6Wwf6d\""), "Must declare modrinth projectId");
-        assertTrue(content.contains("\"GPL-3.0-or-later\""), "Must declare GPL-3.0-or-later license");
+        assertTrue(content.contains("\"DSRL-1.0\""), "Must declare DSRL-1.0 license");
         assertTrue(content.contains("\"yet-another-config-lib\""), "Must suggest YACL");
         assertTrue(content.contains("\"yet_another_config_lib_v3\""), "Must suggest YACL v3");
         assertTrue(content.contains("https://github.com/Rifaditya/"), "Must declare official GitHub repository URLs");
