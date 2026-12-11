@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.50+26.3]
+
+### Fixed
+- **Reload Command Order (`BL-BB-013`)**: Fixed `/betterbats reload` in `BetterBatsCommand` so `BetterBatsConfig.load(...)` runs before `BetterBatsConfig.get()`, ensuring disk edits apply immediately on reload.
+- **26.3 `hurtServer` API**: Updated `BatDiveBombGoal` to call `LivingEntity.hurtServer(ServerLevel, DamageSource, float)` instead of the deprecated `hurt(...)` method.
+
+### Added
+- **Config Reload & Threshold Tests**: Added `@TempDir` JUnit tests in `BetterBatsConfigTest` verifying `BetterBatsConfig.load()` singleton updates, `batGuanoThreshold` clamping to `1`, and `executeReload` source order.
+
 ## [1.1.49+26.3]
 
 ### Fixed

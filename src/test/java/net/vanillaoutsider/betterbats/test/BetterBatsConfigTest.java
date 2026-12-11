@@ -3,6 +3,11 @@ package net.vanillaoutsider.betterbats.test;
 import net.vanillaoutsider.betterbats.config.BetterBatsConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -66,5 +71,78 @@ public class BetterBatsConfigTest {
         assertTrue(content.contains("gamerule.better-bats.debug_mode.description"), "Must contain debug_mode description");
         assertTrue(content.contains("gamerule.better-bats.bat_swarm_size"), "Must contain swarm size title");
         assertTrue(content.contains("gamerule.better-bats.bat_pest_control"), "Must contain pest control title");
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsConfig.load() updates singleton from disk")
+    void testConfigLoadUpdatesSingleton(@TempDir Path tempDir) throws Exception {
+        String json = """
+                {
+                  "configVersion": 1,
+                  "batSwarmSize": 9,
+                  "batGuanoThreshold": 24000,
+                  "batPestControl": false,
+                  "batAlignment": 7,
+                  "batCohesion": 6,
+                  "batSeparation": 12,
+                  "batSpawnWeight": 45,
+                  "batDropGuanoItem": true
+                }
+                """;
+        Files.writeString(tempDir.resolve("better-bats.json"), json, StandardCharsets.UTF_8);
+
+        BetterBatsConfig.load(tempDir);
+        BetterBatsConfig loaded = BetterBatsConfig.get();
+
+        assertEquals(9, loaded.batSwarmSize);
+        assertEquals(24000, loaded.batGuanoThreshold);
+        assertFalse(loaded.batPestControl);
+        assertEquals(7, loaded.batAlignment);
+        assertEquals(6, loaded.batCohesion);
+        assertEquals(12, loaded.batSeparation);
+        assertEquals(45, loaded.batSpawnWeight);
+        assertTrue(loaded.batDropGuanoItem);
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsConfig.load() clamps invalid batGuanoThreshold to 1")
+    void testConfigLoadClampsGuanoThreshold(@TempDir Path tempDir) throws Exception {
+        String json = """
+                {
+                  "configVersion": 1,
+                  "batGuanoThreshold": 0
+                }
+                """;
+        Files.writeString(tempDir.resolve("better-bats.json"), json, StandardCharsets.UTF_8);
+
+        BetterBatsConfig.load(tempDir);
+        assertEquals(1, BetterBatsConfig.get().batGuanoThreshold, "Zero batGuanoThreshold must clamp to 1");
+
+        String negativeJson = """
+                {
+                  "configVersion": 1,
+                  "batGuanoThreshold": -50
+                }
+                """;
+        Files.writeString(tempDir.resolve("better-bats.json"), negativeJson, StandardCharsets.UTF_8);
+
+        BetterBatsConfig.load(tempDir);
+        assertEquals(1, BetterBatsConfig.get().batGuanoThreshold, "Negative batGuanoThreshold must clamp to 1");
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsCommand.executeReload loads config before reading singleton")
+    void testCommandExecuteReloadOrder() throws Exception {
+        Path cmdPath = Path.of("src/main/java/net/vanillaoutsider/betterbats/command/BetterBatsCommand.java");
+        String source = Files.readString(cmdPath, StandardCharsets.UTF_8);
+        int methodIdx = source.indexOf("private static int executeReload(");
+        assertTrue(methodIdx >= 0, "private static int executeReload( method must exist in BetterBatsCommand.java");
+
+        String methodBody = source.substring(methodIdx);
+        int loadIdx = methodBody.indexOf("BetterBatsConfig.load(");
+        int getIdx = methodBody.indexOf("BetterBatsConfig.get()");
+        assertTrue(loadIdx >= 0, "BetterBatsConfig.load( must be called in executeReload");
+        assertTrue(getIdx >= 0, "BetterBatsConfig.get() must be called in executeReload");
+        assertTrue(loadIdx < getIdx, "BetterBatsConfig.load(...) must run before BetterBatsConfig.get() in executeReload");
     }
 }
