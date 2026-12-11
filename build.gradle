@@ -19,7 +19,7 @@ repositories {
     maven { url "https://maven.isxander.dev/snapshots" }
     maven { url = "https://api.modrinth.com/maven" }
     flatDir {
-        dirs 'e:/Minecraft Project/Dasik Library v1.21.11/Archive Jar of all versions/MC 1.21.11'
+        dirs 'e:/Minecraft Project/minecraft-mod-release-hub/archives/Dasik Library'
     }
 }
 
