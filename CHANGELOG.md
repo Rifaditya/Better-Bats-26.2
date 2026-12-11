@@ -1,5 +1,9 @@
 # 🦇 Better Bats — MC 1.20.1 Changelog
 
+## [1.0.2+1.20.1] - 2026-12-11
+### Fixed
+- **Config Reload Disk Sync (`BL-BB-013`)**: `/betterbats reload` now reloads `better-bats.json` from disk via `BetterBatsConfig.load(...)` before applying values to world GameRules.
+
 ## [1.0.1+1.20.1] - 2026-10-12
 ### Fixed
 - **Knot ClassLoader Reflection Safety**: Purged unremapped runtime reflection call (`Class.forName`) in `BetterBatsFabric.onInitialize()`, eliminating potential `ClassNotFoundException` under production Fabric Knot ClassLoader environments.
