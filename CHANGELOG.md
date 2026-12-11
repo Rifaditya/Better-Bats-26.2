@@ -1,5 +1,13 @@
 # 🦇 Better Bats — MC 1.21.11 Changelog
 
+## [1.0.3+1.21.11] - 2026-12-11
+### Fixed
+- **Knot Security & Startup Safety (`BL-BB-012`)**: Purged obsolete dead `ModVersionGuard` reflection utility (`Class.forName`) to harden Knot runtime classloading hygiene.
+- **Mixin RefMap Packaging**: Bundled static `better-bats-refmap.json` in `src/main/resources` for Fabric Loom `1.15-SNAPSHOT` compatibility.
+
+### Added
+- **Pillar 5 Sidedness Contract**: Added `BetterBatsSidednessContractTest` enforcing `@Environment(EnvType.CLIENT)` isolation, common source/bytecode safety, headerless sources, and Mixin RefMap presence.
+
 ## [1.0.2+1.21.11] - 2026-11-21
 ### Fixed
 - **Server Startup Lifecycle Safety ([BL-BB-010])**: Migrated transient debug mode reset from `SERVER_STARTING` to `SERVER_STARTED` with an explicit `server.overworld()` null-check, resolving a `NullPointerException` during server tick initialization and world loading.
