@@ -6,6 +6,7 @@ import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.monster.Endermite;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.vanillaoutsider.betterbats.BetterBatsFabric;
 
@@ -84,7 +85,9 @@ public class BatDiveBombGoal extends Goal {
                 if (net.vanillaoutsider.betterbats.util.BatDebugHelper.isDebug(this.bat.level())) {
                     LOGGER.info("[BetterBats:BatDiveBombGoal] [Bat#{}] Strike executed against pest {} (Dmg: {})", this.bat.getId(), this.targetPest.getType().getDescription().getString(), damage);
                 }
-                this.targetPest.hurt(this.bat.damageSources().mobAttack(this.bat), damage);
+                if (this.bat.level() instanceof ServerLevel serverLevel) {
+                    this.targetPest.hurtServer(serverLevel, this.bat.damageSources().mobAttack(this.bat), damage);
+                }
                 this.bat.playSound(net.minecraft.sounds.SoundEvents.BAT_AMBIENT, 1.0f, 0.5f); 
                 this.targetPest = null;
             } else {

@@ -3,6 +3,11 @@ package net.vanillaoutsider.betterbats.test;
 import net.vanillaoutsider.betterbats.config.BetterBatsConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -66,5 +71,68 @@ public class BetterBatsConfigTest {
         assertTrue(content.contains("gamerule.better-bats.debug_mode.description"), "Must contain debug_mode description");
         assertTrue(content.contains("gamerule.better-bats.bat_swarm_size"), "Must contain swarm size title");
         assertTrue(content.contains("gamerule.better-bats.bat_pest_control"), "Must contain pest control title");
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsConfig.load(tempDir) updates BetterBatsConfig.get()")
+    void testConfigLoadFromTempDirUpdatesSingleton(@TempDir Path tempDir) throws Exception {
+        Path configFile = tempDir.resolve("better-bats.json");
+        String json = """
+                {
+                  "configVersion": 1,
+                  "batSwarmSize": 9,
+                  "batGuanoThreshold": 2400,
+                  "batPestControl": false,
+                  "batAlignment": 7,
+                  "batCohesion": 3,
+                  "batSeparation": 12,
+                  "batSpawnWeight": 45,
+                  "batDropGuanoItem": true
+                }
+                """;
+        Files.writeString(configFile, json, StandardCharsets.UTF_8);
+
+        BetterBatsConfig.load(tempDir);
+        BetterBatsConfig loaded = BetterBatsConfig.get();
+
+        assertEquals(9, loaded.batSwarmSize, "Loaded batSwarmSize should match file value");
+        assertEquals(2400, loaded.batGuanoThreshold, "Loaded batGuanoThreshold should match file value");
+        assertFalse(loaded.batPestControl, "Loaded batPestControl should match file value");
+        assertEquals(7, loaded.batAlignment, "Loaded batAlignment should match file value");
+        assertEquals(3, loaded.batCohesion, "Loaded batCohesion should match file value");
+        assertEquals(12, loaded.batSeparation, "Loaded batSeparation should match file value");
+        assertEquals(45, loaded.batSpawnWeight, "Loaded batSpawnWeight should match file value");
+        assertTrue(loaded.batDropGuanoItem, "Loaded batDropGuanoItem should match file value");
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsConfig.validate() clamps non-positive batGuanoThreshold to 1")
+    void testConfigLoadClampsNonPositiveGuanoThreshold(@TempDir Path tempDir) throws Exception {
+        Path configFile = tempDir.resolve("better-bats.json");
+        Files.writeString(configFile, "{\"batGuanoThreshold\": 0}", StandardCharsets.UTF_8);
+        BetterBatsConfig.load(tempDir);
+        assertEquals(1, BetterBatsConfig.get().batGuanoThreshold, "Zero batGuanoThreshold must clamp to 1");
+
+        Files.writeString(configFile, "{\"batGuanoThreshold\": -250}", StandardCharsets.UTF_8);
+        BetterBatsConfig.load(tempDir);
+        assertEquals(1, BetterBatsConfig.get().batGuanoThreshold, "Negative batGuanoThreshold must clamp to 1");
+    }
+
+    @Test
+    @DisplayName("Verify BetterBatsCommand.executeReload loads config before reading singleton")
+    void testReloadCommandLoadsBeforeGet() throws Exception {
+        Path commandSource = Path.of("src/main/java/net/vanillaoutsider/betterbats/command/BetterBatsCommand.java");
+        assertTrue(Files.exists(commandSource), "BetterBatsCommand.java must exist at expected path");
+
+        String source = Files.readString(commandSource, StandardCharsets.UTF_8);
+        int reloadIdx = source.indexOf("executeReload(CommandSourceStack");
+        assertTrue(reloadIdx >= 0, "executeReload method must exist in BetterBatsCommand.java");
+
+        String reloadBody = source.substring(reloadIdx);
+        int loadIdx = reloadBody.indexOf("BetterBatsConfig.load(");
+        int getIdx = reloadBody.indexOf("BetterBatsConfig.get()");
+        assertTrue(loadIdx >= 0, "executeReload must call BetterBatsConfig.load(");
+        assertTrue(getIdx >= 0, "executeReload must call BetterBatsConfig.get()");
+        assertTrue(loadIdx < getIdx, "BetterBatsConfig.load( must appear before BetterBatsConfig.get() in executeReload");
     }
 }

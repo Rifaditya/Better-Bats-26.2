@@ -1,5 +1,12 @@
 # 🦇 Better Bats — MC 1.21.11 Changelog
 
+## [1.0.4+1.21.11] - 2026-12-11
+### Fixed
+- **Server-Side Pest Strike Safety (`BL-BB-013`)**: Replaced deprecated `LivingEntity.hurt(...)` call in `BatDiveBombGoal` with `ServerLevel`-guarded `LivingEntity.hurtServer(...)`.
+
+### Added
+- **Config Reload & Validation Tests (`BL-BB-013`)**: Added `@TempDir` reload tests (`BetterBatsConfig.load(tempDir)` singleton update and `batGuanoThreshold` clamping to `1`) plus static source-order verification for `BetterBatsCommand.executeReload`.
+
 ## [1.0.3+1.21.11] - 2026-12-11
 ### Fixed
 - **Knot Security & Startup Safety (`BL-BB-012`)**: Purged obsolete dead `ModVersionGuard` reflection utility (`Class.forName`) to harden Knot runtime classloading hygiene.
