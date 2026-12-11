@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.49+26.3]
+
+### Fixed
+- **Knot Security & Startup Safety (`BL-BB-012`)**: Purged obsolete `ModVersionGuard` and its startup reflection check from `BetterBatsFabric` while keeping the `dasik-library` presence check intact.
+- **Mixin RefMap Packaging**: Bundled static `better-bats-refmap.json` in `src/main/resources` for Fabric Loom `1.15-SNAPSHOT` compatibility.
+- **Local Archive Routing**: Fixed `localArchiveDir` in `build.gradle` to copy release JARs into `Better Bats/Archive Jar of all versions/MC 26.3`.
+
+### Added
+- **Pillar 5 Sidedness Contract**: Added `BetterBatsSidednessContractTest` covering `@Environment(EnvType.CLIENT)` isolation, common source/bytecode safety, headerless sources, and Mixin RefMap presence.
+
 ## [1.1.48+26.3]
 
 ### Fixed
