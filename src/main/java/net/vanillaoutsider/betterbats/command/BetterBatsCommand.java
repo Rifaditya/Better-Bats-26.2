@@ -279,8 +279,8 @@ public class BetterBatsCommand {
             return 0;
         }
 
-        BetterBatsConfig config = BetterBatsConfig.get();
         BetterBatsConfig.load(FabricLoader.getInstance().getConfigDir());
+        BetterBatsConfig config = BetterBatsConfig.get();
 
         server.getGameRules().set(BetterBatsFabric.BAT_SWARM_SIZE, config.batSwarmSize, server);
         server.getGameRules().set(BetterBatsFabric.BAT_GUANO_THRESHOLD, config.batGuanoThreshold, server);

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.47+26.2] - 2026-12-11
+
+### Fixed
+- **Reload Command Config Sync (`BL-BB-013`)**: Fixed `/betterbats reload` reading the stale `BetterBatsConfig.get()` instance before `BetterBatsConfig.load(...)` refreshed it from disk.
+- **Deprecated Damage Call (`BL-BB-013`)**: Updated `BatDiveBombGoal` to call `ServerLevel`-guarded `hurtServer(...)` instead of the deprecated `hurt(...)` method.
+
+### Added
+- **Reload & Validation Tests**: Added `@TempDir` config reload/clamping tests and a static `executeReload` order check in `BetterBatsConfigTest`.
+
 ## [1.1.46+26.2] - 2026-12-11
 
 ### Fixed
