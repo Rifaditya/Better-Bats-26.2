@@ -279,6 +279,7 @@ public class BetterBatsCommand {
             return 0;
         }
 
+        BetterBatsConfig.load(FabricLoader.getInstance().getConfigDir());
         BetterBatsConfig config = BetterBatsConfig.get();
 
         server.overworld().getGameRules().getRule(BetterBatsFabric.BAT_SWARM_SIZE).set(config.batSwarmSize, server);

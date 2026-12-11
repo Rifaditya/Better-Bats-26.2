@@ -1,5 +1,9 @@
 # 🦇 Better Bats — MC 1.21.1 Changelog
 
+## [1.0.2+1.21.1] - 2026-12-11
+### Fixed
+- **Reload Command Config Sync (`BL-BB-013`)**: Updated `/betterbats reload` (`BetterBatsCommand.executeReload`) to reload `better-bats.json` from disk via `BetterBatsConfig.load(...)` before reading `BetterBatsConfig.get()` and syncing values to world GameRules.
+
 ## [1.0.1+1.21.1] - 2026-10-12
 ### Fixed
 - **BatMixin Descriptor Mismatch**: Resolved `customServerAiStep` injection descriptor mismatch on Minecraft 1.21.1 by removing inapplicable parameter and resolving level dynamically from entity.
