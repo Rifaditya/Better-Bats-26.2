@@ -1,13 +1,15 @@
 package net.vanillaoutsider.betterbats.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.dasik.social.api.gamerule.DynamicGameRuleManager;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -72,28 +74,28 @@ public class BetterBatsCommand {
                 .then(Commands.literal("status")
                         .executes(context -> executeStatus(context.getSource())))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("rule", StringArgumentType.word())
-                                .suggests(CommandSuggestionsHelper::suggestRules)
-                                .executes(context -> executeGet(context.getSource(), StringArgumentType.getString(context, "rule")))))
+                        .then(Commands.argument("rule", StringArgument.word())
+                                .suggests(SuggestionProviders.serverOnly(CommandSuggestionsHelper::suggestRules))
+                                .executes(context -> executeGet(context.getSource(), StringArgument.getString(context, "rule")))))
                 .then(Commands.literal("set")
-                        .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
-                        .then(Commands.argument("rule", StringArgumentType.word())
-                                .suggests(CommandSuggestionsHelper::suggestRules)
-                                .then(Commands.argument("value", StringArgumentType.word())
-                                         .suggests(CommandSuggestionsHelper::suggestValues)
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("rule", StringArgument.word())
+                                .suggests(SuggestionProviders.serverOnly(CommandSuggestionsHelper::suggestRules))
+                                .then(Commands.argument("value", StringArgument.word())
+                                         .suggests(SuggestionProviders.serverOnly(CommandSuggestionsHelper::suggestValues))
                                         .executes(context -> executeSet(
                                                 context.getSource(),
-                                                StringArgumentType.getString(context, "rule"),
-                                                StringArgumentType.getString(context, "value")
+                                                StringArgument.getString(context, "rule"),
+                                                StringArgument.getString(context, "value")
                                         )))))
                 .then(Commands.literal("reset")
-                        .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .executes(context -> executeReset(context.getSource())))
                 .then(Commands.literal("reload")
-                        .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .executes(context -> executeReload(context.getSource())))
                 .then(Commands.literal("debug")
-                        .requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("on")
                                 .executes(context -> executeToggleDebug(context.getSource(), true)))
                         .then(Commands.literal("off")
@@ -102,10 +104,10 @@ public class BetterBatsCommand {
                                 .executes(context -> BatCommandHelper.inspectNearestBat(context.getSource())))
                         .then(Commands.literal("spawn_swarm")
                                 .executes(context -> BatCommandHelper.spawnSwarm(context.getSource(), 5))
-                                .then(Commands.argument("count", IntegerArgumentType.integer(1, 30))
+                                .then(Commands.argument("count", IntegerArgument.integer(1, 30))
                                         .executes(context -> BatCommandHelper.spawnSwarm(
                                                 context.getSource(),
-                                                IntegerArgumentType.getInteger(context, "count")
+                                                IntegerArgument.getInteger(context, "count")
                                         )))));
     }
 

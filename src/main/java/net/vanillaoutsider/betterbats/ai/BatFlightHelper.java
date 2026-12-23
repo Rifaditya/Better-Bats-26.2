@@ -198,7 +198,7 @@ public class BatFlightHelper {
                 if (level.canSeeSky(myPos)) {
                     if (heightAboveSurface > DAY_PROBE_THRESHOLD) {
                         // Phase 1: Far above surface — smooth parabolic descent
-                        double descentForce = -Mth.clamp(heightAboveSurface * 0.006, 0.05, 0.18);
+                        double descentForce = -Math.clamp(heightAboveSurface * 0.006, 0.05, 0.18);
                         double wrx = (level.getRandom().nextDouble() - 0.5) * 0.08;
                         double wrz = (level.getRandom().nextDouble() - 0.5) * 0.08;
                         envSteer = new Vec3(wrx, descentForce, wrz);
@@ -299,7 +299,7 @@ public class BatFlightHelper {
                         double steerY = 0.0;
                         if (Math.abs(toTarget.y) > 0.01) {
                             // Smooth climb force
-                            steerY = Math.signum(toTarget.y) * Mth.clamp(Math.abs(toTarget.y) * 0.01, 0.04, 0.12);
+                            steerY = Math.signum(toTarget.y) * Math.clamp(Math.abs(toTarget.y) * 0.01, 0.04, 0.12);
                         }
                         envSteer = new Vec3(steerX, steerY, steerZ);
                     } else {
@@ -313,10 +313,10 @@ public class BatFlightHelper {
                     double steerY = 0.0;
                     if (heightAboveSurface > NIGHT_COMFORT_MAX) {
                         double excess = heightAboveSurface - NIGHT_COMFORT_MAX;
-                        steerY = -Mth.clamp(excess * 0.01, 0.01, 0.08);
+                        steerY = -Math.clamp(excess * 0.01, 0.01, 0.08);
                     } else if (heightAboveSurface < NIGHT_COMFORT_MIN) {
                         double deficit = NIGHT_COMFORT_MIN - heightAboveSurface;
-                        steerY = Mth.clamp(deficit * 0.01, 0.01, 0.08);
+                        steerY = Math.clamp(deficit * 0.01, 0.01, 0.08);
                     }
                     if (steerY != 0.0) {
                         envSteer = new Vec3(0.0, steerY, 0.0);

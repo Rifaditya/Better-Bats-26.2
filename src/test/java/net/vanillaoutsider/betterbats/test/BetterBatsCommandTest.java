@@ -1,5 +1,12 @@
 package net.vanillaoutsider.betterbats.test;
 
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.SharedConstants;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseBox;
+import net.minecraft.commands.SuggestionBox;
+import net.minecraft.server.Bootstrap;
+import net.vanillaoutsider.betterbats.command.BetterBatsCommand;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -44,5 +51,21 @@ public class BetterBatsCommandTest {
 
         String invalidInt = "abc";
         assertThrows(NumberFormatException.class, () -> Integer.parseInt(invalidInt));
+    }
+
+    @Test
+    @DisplayName("Pillar 3: Validate 26.4.1 SuggestionBox & ParseBox Conversion")
+    void testSuggestionAndParseBoxConversion() {
+        try {
+            SharedConstants.tryDetectVersion();
+            Bootstrap.bootStrap();
+        } catch (Throwable ignored) {
+        }
+        CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
+        BetterBatsCommand.register(dispatcher);
+        assertDoesNotThrow(() -> SuggestionBox.fromFullTree(dispatcher),
+                "Better Bats command tree must convert cleanly via SuggestionBox.fromFullTree");
+        assertDoesNotThrow(() -> ParseBox.fromFullTree(dispatcher),
+                "Better Bats command tree must convert cleanly via ParseBox.fromFullTree");
     }
 }

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -107,7 +107,7 @@ afterEvaluate {
                     }
 
                     // Modrinth Profile Sync
-                    def profileDir = file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.3/mods")
+                    def profileDir = file("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.4.1/mods")
                     if (profileDir.exists()) {
                         profileDir.listFiles().each { file ->
                             if (file.name.startsWith(project.archives_base_name) && file.name.endsWith(".jar") && !file.name.equals(jarFile.name)) {

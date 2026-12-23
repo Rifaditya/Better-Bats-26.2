@@ -74,7 +74,7 @@ public class BatCommandHelper {
     public static int spawnSwarm(CommandSourceStack source, int count) {
         ServerLevel level = source.getLevel();
         Vec3 pos = source.getPosition();
-        int clampedCount = Mth.clamp(count, 1, 30);
+        int clampedCount = Math.clamp(count, 1, 30);
 
         int spawned = 0;
         for (int i = 0; i < clampedCount; i++) {

@@ -3,8 +3,8 @@ package net.vanillaoutsider.betterbats.command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.MinecraftServer;
 
 import java.util.Arrays;
 import java.util.List;
@@ -40,28 +40,28 @@ public class CommandSuggestionsHelper {
         return s;
     }
 
-    public static CompletableFuture<Suggestions> suggestRules(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(RULE_NAMES, builder);
+    public static CompletableFuture<Suggestions> suggestRules(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
+        return SuggestionContext.suggest(RULE_NAMES, builder);
     }
 
-    public static CompletableFuture<Suggestions> suggestValues(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+    public static CompletableFuture<Suggestions> suggestValues(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         String ruleName = normalizeRuleName(context.getArgument("rule", String.class));
         
         if (ruleName.equals("bat_pest_control") || ruleName.equals("bat_drop_guano_item") || ruleName.equals("bat_debug_mode")) {
-            return SharedSuggestionProvider.suggest(Arrays.asList("true", "false"), builder);
+            return SuggestionContext.suggest(Arrays.asList("true", "false"), builder);
         }
         
         if (ruleName.equals("bat_swarm_size")) {
-            return SharedSuggestionProvider.suggest(Arrays.asList("0", "5", "10", "15", "20"), builder);
+            return SuggestionContext.suggest(Arrays.asList("0", "5", "10", "15", "20"), builder);
         }
         if (ruleName.equals("bat_guano_threshold")) {
-            return SharedSuggestionProvider.suggest(Arrays.asList("6000", "12000", "24000"), builder);
+            return SuggestionContext.suggest(Arrays.asList("6000", "12000", "24000"), builder);
         }
         if (ruleName.equals("bat_alignment") || ruleName.equals("bat_cohesion") || ruleName.equals("bat_separation")) {
-            return SharedSuggestionProvider.suggest(Arrays.asList("0", "5", "10", "20", "50", "100"), builder);
+            return SuggestionContext.suggest(Arrays.asList("0", "5", "10", "20", "50", "100"), builder);
         }
         if (ruleName.equals("bat_spawn_weight")) {
-            return SharedSuggestionProvider.suggest(Arrays.asList("0", "10", "30", "50", "100"), builder);
+            return SuggestionContext.suggest(Arrays.asList("0", "10", "30", "50", "100"), builder);
         }
 
         return builder.buildFuture();

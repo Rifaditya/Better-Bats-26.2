@@ -1,11 +1,10 @@
-# 📋 Better Bats Release Queue & Backlog (MC 26.3)
+# Release Queue — Better Bats (`MC 26.4.1`)
 
-This file tracks which built versions for Minecraft 26.3 have been published to Modrinth/CurseForge.
-Open this file in your editor and change `[ ]` to `[x]` when you publish a version.
+- **Target Anchor**: `MC 26.4.1` (`>=26.4- <26.5-`)
+- **Modrinth ID**: `du6Wwf6d` | **CurseForge ID**: `1453680`
 
-## 🚀 Published & Backlog Queue
-
-- [ ] **`1.1.50+26.3`** - Fix `/betterbats reload` load-before-get order, migrate `BatDiveBombGoal` to `hurtServer`, and add config reload JUnit tests (`BL-BB-013`).
-- [ ] **`1.1.49+26.3`** - Purge ModVersionGuard, bundle static better-bats-refmap.json, align local archive path, and add BetterBatsSidednessContractTest (`BL-BB-012`).
-- [x] **`1.1.48+26.3`** - Initial release for Minecraft 26.3 with corrected NaturalSpawnerMixin.
-- [x] **`1.1.47+26.3`** (SKIP - BUGGED / CRASHED ON STARTUP) - NaturalSpawnerMixin descriptor mismatch with 26.3.
+| Version | Loader | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| `1.1.50+26.4.1` | Fabric | `[ ]` Queued | Initial Anchor 7 (`26.4.1`) port (`BL-BB-008`). |
+| `1.1.49+26.4.1` | Fabric | `[ ]` Queued | Public-parity backfill from `26.3` (`ed7ae2a2`, `DSRL v1.0`). |
+| `1.1.48+26.4.1` | Fabric | `[ ]` Queued | Public-parity backfill from `26.3` (`c7c1a8b3`, `DSRL v1.0`). |
